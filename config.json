@@ -1,0 +1,11 @@
+{
+  "country": "EG",
+  "keywords": ["الدفع عند الاستلام", "اطلب الآن", "شحن مجاني", "خصم", "عرض خاص", "توصيل لباب البيت"],
+  "meta_results_per_keyword": 40,
+  "tiktok_limit": 40,
+  "tiktok_period_days": 7,
+  "min_days_active": 7,
+  "drop_after_days_unseen": 14,
+  "apify_meta_actor": "apify~facebook-ads-scraper",
+  "apify_tiktok_actor": "YOUR_TIKTOK_CREATIVE_CENTER_ACTOR"
+}

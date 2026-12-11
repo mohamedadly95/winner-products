@@ -1,0 +1,5 @@
+[
+ {"source":"meta","ad_id":"1","title":"سخان مياه محمول USB","body":"","image":"https://picsum.photos/seed/a/400/400","video":"","ad_url":"https://www.facebook.com/ads/library/?id=1","landing":"https://shop-a.example/p1","page":"Shop A","days_active":34,"variations":12,"likes":0},
+ {"source":"tiktok","ad_id":"2","title":"منظم مطبخ دوّار","body":"","image":"https://picsum.photos/seed/b/400/400","video":"","ad_url":"https://ads.tiktok.com/business/creativecenter/topads/2/pc/en","landing":"https://shop-b.example/p2","page":"Shop B","days_active":7,"variations":3,"likes":18400},
+ {"source":"meta","ad_id":"3","title":"ماكينة حلاقة متعددة","body":"","image":"https://picsum.photos/seed/c/400/400","video":"","ad_url":"https://www.facebook.com/ads/library/?id=3","landing":"https://shop-c.example/p3","page":"Shop C","days_active":21,"variations":6,"likes":0}
+]

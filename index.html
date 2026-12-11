@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوينر برودكت - مصر</title>
+<style>
+:root{--bg:#f6f7f9;--c:#fff;--t:#14171c;--m:#6b7280;--a:#0f766e;--b:#e5e7eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--c:#171b22;--t:#e8eaee;--m:#99a1ad;--a:#2dd4bf;--b:#262c36}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:22px}.sub{color:var(--m);font-size:13px;margin-top:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select{padding:9px 12px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;font:inherit}
+input{flex:1;min-width:160px}
+.grid{max-width:1200px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.media{aspect-ratio:1;background:#0001;position:relative}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:8px;right:8px;background:#000a;color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+.sc{position:absolute;top:8px;left:8px;background:var(--a);color:#000;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.name{font-weight:600;font-size:15px;line-height:1.4}
+.price{color:var(--a);font-weight:700}.meta{color:var(--m);font-size:12px}
+.links{margin-top:auto;display:flex;gap:10px;font-size:13px}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.empty{grid-column:1/-1;text-align:center;color:var(--m);padding:60px 0}
+</style></head><body>
+<header><h1>🏆 الوينر برودكت — مصر</h1><div class="sub" id="upd"></div>
+<div class="bar"><input id="q" placeholder="ابحث باسم المنتج..."><select id="src"><option value="">كل المصادر</option><option value="meta">Meta</option><option value="tiktok">TikTok</option></select>
+<select id="sort"><option value="score">الأقوى</option><option value="days_active">الأقدم إعلانًا</option><option value="first_seen">الأحدث اكتشافًا</option></select></div></header>
+<main class="grid" id="g"></main>
+<script src="data/products.js"></script>
+<script>
+const D=window.WINNERS||{items:[]};const $=id=>document.getElementById(id);
+$("upd").textContent="آخر تحديث: "+(D.updated?new Date(D.updated).toLocaleString("ar-EG"):"—")+" • "+D.items.length+" منتج";
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){const q=$("q").value.trim().toLowerCase(),s=$("src").value,o=$("sort").value;
+let a=D.items.filter(p=>(!s||p.source===s)&&(!q||(p.title||"").toLowerCase().includes(q)));
+a.sort((x,y)=>o==="first_seen"?y.first_seen.localeCompare(x.first_seen):(y[o]-x[o]));
+$("g").innerHTML=a.length?a.map(p=>`<article class="card"><div class="media">${p.video?`<video src="${esc(p.video)}" poster="${esc(p.image)}" controls preload="none" playsinline></video>`:`<img loading="lazy" src="${esc(p.image)}" alt="">`}
+<span class="tag">${p.source==="meta"?"Meta":"TikTok"}</span><span class="sc">${p.score}</span></div>
+<div class="body"><div class="name">${esc(p.title)}</div><div class="price">${esc(p.price)||"السعر غير متاح"}</div>
+<div class="meta">${p.days_active} يوم • ${p.variations} نسخة إعلان</div>
+<div class="links"><a href="${esc(p.ad_url)}" target="_blank" rel="noopener">الإعلان</a>${p.landing?`<a href="${esc(p.landing)}" target="_blank" rel="noopener">صفحة المنتج</a>`:""}</div></div></article>`).join(""):`<div class="empty">مفيش نتايج</div>`}
+["q","src","sort"].forEach(i=>$(i).addEventListener("input",render));render();
+</script></body></html>
